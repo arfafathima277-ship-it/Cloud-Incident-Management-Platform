@@ -1,0 +1,384 @@
+/* Incidents page — builds on the shared styles in Dashboard.css
+   (sidebar, topbar, .hero, .card, .table, .badge, .btn-primary) */
+
+/* Extra severity colour */
+.badge--sev-low {
+  background: #e0f0fb;
+  color: #0369a1;
+}
+
+.inc-card {
+  padding: 18px 18px 14px;
+}
+
+/* ---------- Toolbar ---------- */
+.inc-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px 20px;
+  margin-bottom: 16px;
+}
+
+.inc-tabs {
+  display: flex;
+  gap: 6px;
+  padding: 4px;
+  background: #f1f4f9;
+  border-radius: 10px;
+}
+
+.inc-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 38px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #475569;
+  font-size: 15.5px;
+  font-weight: 500;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.inc-tab:hover {
+  color: #0f172a;
+}
+
+.inc-tab--active,
+.inc-tab--active:hover {
+  background: #fff;
+  color: #1d4ed8;
+  font-weight: 600;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12);
+}
+
+.inc-tab__count {
+  min-width: 24px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  color: #334155;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.inc-tab--active .inc-tab__count {
+  background: #dbe7ff;
+  color: #1d4ed8;
+}
+
+.inc-filters {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.inc-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 330px;
+  height: 42px;
+  padding: 0 14px;
+  background: #f1f4f9;
+  border-radius: 10px;
+  color: #64748b;
+}
+
+.inc-search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 15.5px;
+  color: #0f172a;
+  outline: none;
+}
+
+.inc-search input::placeholder {
+  color: #7a8599;
+}
+
+.inc-select,
+.inc-field select {
+  height: 42px;
+  padding: 0 12px;
+  border: 1px solid #dbe1ec;
+  border-radius: 10px;
+  background: #fff;
+  color: #1e293b;
+  font: inherit;
+  font-size: 15.5px;
+}
+
+/* ---------- Table extras ---------- */
+.inc-table td {
+  vertical-align: middle;
+}
+
+.inc-table tbody tr:hover {
+  background: #f8faff;
+}
+
+.inc-title {
+  display: block;
+  font-weight: 500;
+}
+
+.inc-desc {
+  display: block;
+  max-width: 340px;
+  margin-top: 2px;
+  font-size: 14px;
+  color: #64748b;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.inc-table__actions {
+  text-align: right !important;
+  white-space: nowrap;
+}
+
+.inc-action {
+  height: 34px;
+  padding: 0 14px;
+  border: 1px solid #c7d6fb;
+  border-radius: 8px;
+  background: #fff;
+  color: #1d4ed8;
+  font-size: 14.5px;
+  font-weight: 500;
+  transition: background 0.15s ease;
+}
+
+.inc-action:hover {
+  background: #eef3ff;
+}
+
+.inc-done {
+  font-size: 14.5px;
+  color: #94a3b8;
+}
+
+.inc-empty {
+  padding: 48px 16px;
+  text-align: center;
+}
+
+.inc-empty h4 {
+  margin: 0 0 6px;
+  font-size: 18px;
+  color: #0f172a;
+}
+
+.inc-empty p {
+  color: #64748b;
+  font-size: 15.5px;
+}
+
+/* ---------- Pagination ---------- */
+.inc-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 14px 4px 2px;
+  border-top: 1px solid #edf0f6;
+  font-size: 15px;
+  color: #475569;
+}
+
+.inc-pager {
+  display: flex;
+  gap: 6px;
+}
+
+.inc-pager__btn {
+  min-width: 36px;
+  height: 36px;
+  padding: 0 10px;
+  display: inline-grid;
+  place-items: center;
+  border: 1px solid #dbe1ec;
+  border-radius: 8px;
+  background: #fff;
+  color: #334155;
+  font-size: 15px;
+}
+
+.inc-pager__btn:hover:not(:disabled) {
+  background: #f1f4f9;
+}
+
+.inc-pager__btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.inc-pager__btn--active,
+.inc-pager__btn--active:hover:not(:disabled) {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: #fff;
+}
+
+/* ---------- Create incident dialog ---------- */
+.inc-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(15, 27, 64, 0.55);
+}
+
+.inc-modal {
+  width: 100%;
+  max-width: 520px;
+  max-height: 100%;
+  overflow-y: auto;
+  padding: 24px;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 24px 60px rgba(15, 27, 64, 0.35);
+}
+
+.inc-modal__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.inc-modal__header h3 {
+  font-size: 22px;
+  font-weight: 700;
+  color: #0b1226;
+}
+
+.inc-icon-btn {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #475569;
+}
+
+.inc-icon-btn:hover {
+  background: #f1f4f9;
+}
+
+.inc-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 14px;
+  flex: 1;
+}
+
+.inc-field > span {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: #334155;
+}
+
+.inc-field input,
+.inc-field textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #dbe1ec;
+  border-radius: 10px;
+  background: #fff;
+  color: #0f172a;
+  font: inherit;
+  font-size: 15.5px;
+  resize: vertical;
+}
+
+.inc-field input:focus,
+.inc-field textarea:focus,
+.inc-field select:focus,
+.inc-select:focus {
+  border-color: #2563eb;
+  outline: 2px solid #c7d6fb;
+  outline-offset: 0;
+}
+
+.inc-field input[aria-invalid="true"] {
+  border-color: #ef4444;
+}
+
+.inc-field__error {
+  font-size: 13.5px;
+  font-style: normal;
+  color: #dc2626;
+}
+
+.inc-field-row {
+  display: flex;
+  gap: 14px;
+}
+
+.inc-modal__footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.inc-btn-secondary {
+  height: 48px;
+  padding: 0 20px;
+  border: 1px solid #dbe1ec;
+  border-radius: 8px;
+  background: #fff;
+  color: #334155;
+  font-size: 16.5px;
+  font-weight: 600;
+}
+
+.inc-btn-secondary:hover {
+  background: #f1f4f9;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1100px) {
+  .inc-filters {
+    width: 100%;
+  }
+
+  .inc-search {
+    flex: 1;
+    width: auto;
+  }
+}
+
+@media (max-width: 860px) {
+  .inc-tabs {
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  .inc-filters {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .inc-field-row {
+    flex-direction: column;
+    gap: 0;
+  }
+}
