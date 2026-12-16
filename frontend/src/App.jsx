@@ -91,3 +91,20 @@ export default function App() {
     </div>
   );
 }
+
+const handleSubmit = async (e) => {
+  e.preventDefault();
+
+  const res = await fetch("http://127.0.0.1:8000/incidents", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ title, description, severity, assigned_to: assignedTo || null })
+  });
+
+  if (res.ok) {
+    setTitle(""); setDescription(""); setSeverity("Low"); setAssignedTo("");
+    // reload the list here, e.g. fetchIncidents()
+  }
+};
+
+// <form onSubmit={handleSubmit}> ... </form>

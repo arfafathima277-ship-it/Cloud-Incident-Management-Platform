@@ -1,6 +1,23 @@
 import { useState } from "react";
 import { ShieldAlert, CheckCircle2, Cloud, ShieldCheck } from "lucide-react";
 
+const handleSubmit = async (e) => {
+  e.preventDefault();
+  const res = await fetch("http://127.0.0.1:8000/incidents", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      title,
+      description,
+      severity,
+      assigned_to: assignedTo || null,
+    }),
+  });
+  if (res.ok) {
+    setSubmitted(true); // keep whatever shows the "Incident created" screen
+  }
+};
+
 export default function CreateIncident({ onCreated }) {
   const [form,setForm] = useState({title:"",service:"",severity:"",assignee:"",description:"",priority:""});
   const [submitted,setSubmitted] = useState(false);

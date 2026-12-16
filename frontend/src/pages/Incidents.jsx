@@ -1,6 +1,14 @@
-import { useMemo, useState } from "react";
+
+import { useState, useEffect } from "react";
 import { Search, RefreshCw, ChevronDown, ChevronLeft, ChevronRight, MoreHorizontal, CalendarDays } from "lucide-react";
 import { IncidentTable } from "./Dashboard";
+
+
+useEffect(() => {
+  fetch("http://127.0.0.1:8000/incidents")
+    .then((res) => res.json())
+    .then(setIncidents);
+}, []);
 
 const data = [
  ["INC-001","EC2 Instance Unavailable","Critical","Open","Arfa","Dec 14, 2026, 14:30"],
