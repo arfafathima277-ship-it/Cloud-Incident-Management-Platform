@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Download } from "lucide-react";
 function Bars(){return <div className="bar-chart">{[["Nov 16",48,60],["Nov 23",55,69],["Nov 30",61,76],["Dec 07",52,68],["Dec 14",72,83]].map(([d,a,b])=><div className="bar-group" key={d}><div className="bars"><i style={{height:`${a}%`}}/><i style={{height:`${b}%`}}/></div><span>{d}</span></div>)}</div>}
 export default function Reports(){

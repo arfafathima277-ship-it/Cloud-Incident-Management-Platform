@@ -9,11 +9,6 @@ from app.database import SessionLocal
 
 router = APIRouter(prefix="/incidents", tags=["Incidents"])
 
-useEffect(() => {
-  fetch("http://127.0.0.1:8000/incidents")
-    .then((res) => res.json())
-    .then(setIncidents);
-}, []);
 
 def get_db():
     db = SessionLocal()

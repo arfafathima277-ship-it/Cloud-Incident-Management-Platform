@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Settings as Gear, Bell, Plug, Shield, Palette, Save } from "lucide-react";
 const sections=[["General",Gear],["Notifications",Bell],["Integrations",Plug],["Security",Shield],["Appearance",Palette]];
 export default function Settings(){

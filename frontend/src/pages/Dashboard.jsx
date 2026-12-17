@@ -1,5 +1,5 @@
 import { ShieldAlert, AlertCircle, RefreshCw, CheckCircle2, ArrowUpRight } from "lucide-react";
-
+import { useState, useEffect } from "react";
 const incidents = [
   ["INC-001","EC2 Instance Unavailable","Critical","Open","Arfa","Dec 14, 2026, 14:30"],
   ["INC-002","API Gateway Failure","High","In Progress","Rahul","Dec 14, 2026, 13:45"],
